@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios';
-import { useResolvedPath } from 'react-router-dom';
+import { Link, useResolvedPath } from 'react-router-dom';
+import User from "../components/User.jsx";
 
 function Home() {
     const [users, setUsers] = useState([])
@@ -13,21 +14,24 @@ function Home() {
     useEffect(() => {
         setTimeout(() => {
             fetchUsers();
-        }, 500);
+        }, 2000);
     }, [])
 
+    function renderUsers() {
+        return users.map(user => (
+            <Link key={user.id} to={`/users/${user.id}`}>
+                <User id={user.id} name={user.name} email={user.email} username={user.username} />
+            </Link>
+        ))
+    }
+    
+    function renderSkeletonLoading() {
+        return<h1>Loading...</h1>
+    }
+    
     return (
         <div>
-            {users.map((user) => {
-                return (
-                    <div style={{ border:`${pixels} solid black` }}>
-                        <div>{user.id}</div>
-                        <div>{user.name}</div>
-                        <div>{user.email}</div>
-                        <div>{user.username}</div>
-                    </div>
-                );
-            }) }
+            {users.length ? renderUsers() : renderSkeletonLoading()}
         </div>
     );
 }

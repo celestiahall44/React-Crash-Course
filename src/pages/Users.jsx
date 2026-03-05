@@ -1,13 +1,29 @@
-import { useParams } from "react-router-dom";
-import React, { useEffect } from 'react';
+import { Link, useParams } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+
 
 function Users () {
-    const { username } = useParams()
-
-    useEffect(() => {
-        //fetch(`https://api.instagram.com/$${username}`)
+    const { id } = useParams()
+    const[user,setUser] = useState({})
+    
+    async function fetchUser() {
+        const { data } =await axios.get(`https://jsonplaceholder.typicode.com/users/${id}`)
+        setUser(data)
+    }
+    
+    useEffect(() => {  
+        fetchUser () 
     }, [])
-    console.log
-    return <h1>{username}</h1>
+    return (
+        <div>
+            <Link to="/">Go Back</Link>
+            <p>{user.id}</p>
+            <p>{user.name}</p>
+            <p>{user.email}</p>
+            <p>{user.username}</p>
+        </div>
+    )
 }
+
 export default Users
